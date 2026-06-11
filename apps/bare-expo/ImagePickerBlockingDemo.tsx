@@ -1,15 +1,13 @@
 import { useNavigation } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import * as ImagePicker from 'expo-image-picker';
-import { addSelectionFinishedListener } from 'imagePickerEvents';
 import React, {
   createContext,
   useCallback,
   useContext,
   useEffect,
   useMemo,
-  useRef,
-  useState,
+  useState
 } from 'react';
 import {
   ActivityIndicator,
@@ -149,7 +147,6 @@ function HomeScreen() {
       return;
     }
     demo.begin();
-    const selectionFinishedListener = addSelectionFinishedListener(() => navigation.navigate('UploadDemo'));
 
     try {
       const result = await ImagePicker.launchImageLibraryAsync({
@@ -162,7 +159,7 @@ function HomeScreen() {
         shouldDownloadFromNetwork: true,
       });
 
-      // navigation.navigate('UploadDemo');
+      navigation.navigate('UploadDemo');
 
 
       if (result.canceled) {
@@ -175,7 +172,6 @@ function HomeScreen() {
 
       demo.setError(e?.message ?? String(e));
     }
-    selectionFinishedListener.remove();
   }, [demo, navigation]);
 
   return (
